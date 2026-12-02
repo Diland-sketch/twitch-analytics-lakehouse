@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-labelledby="title desc">
+<title id="title">Twitch Analytics Lakehouse</title>
+<desc id="desc">A dark navy portfolio cover with layered batch and streaming data paths in muted teal.</desc>
+<rect width="1600" height="600" fill="#0B1520"/>
+<g stroke="#A5B1BD" stroke-opacity=".16" fill="none"><path d="M0 125H1600M0 225H1600M0 325H1600M0 425H1600M0 525H1600"/><path d="M100 0V600M250 0V600M400 0V600M550 0V600M700 0V600M850 0V600M1000 0V600M1150 0V600M1300 0V600M1450 0V600"/></g>
+<g fill="#132A37" stroke="#50D4CE" stroke-width="3"><rect x="1040" y="160" width="145" height="68" rx="10"/><rect x="1245" y="160" width="145" height="68" rx="10"/><rect x="1040" y="340" width="145" height="68" rx="10"/><rect x="1245" y="340" width="145" height="68" rx="10"/></g>
+<g stroke="#50D4CE" stroke-width="3" fill="none"><path d="M1185 194h60M1185 374h60M1112 228v112M1317 228v112"/></g>
+<g fill="#F5F6F8" font-family="Inter,Arial,sans-serif" font-size="18" text-anchor="middle"><text x="1112" y="201">BATCH</text><text x="1317" y="201">DELTA</text><text x="1112" y="381">KAFKA</text><text x="1317" y="381">STREAM</text></g>
+<text x="110" y="215" fill="#F5F6F8" font-family="Inter,Arial,sans-serif" font-size="28" letter-spacing="6">DATA ENGINEERING PORTFOLIO</text>
+<text x="110" y="310" fill="#F5F6F8" font-family="Inter,Arial,sans-serif" font-size="56" font-weight="700">Twitch Analytics Lakehouse</text>
+<text x="110" y="368" fill="#A5B1BD" font-family="Inter,Arial,sans-serif" font-size="29">Databricks · Spark · Delta Lake · Kafka Replay</text>
+<rect x="110" y="420" width="130" height="4" rx="2" fill="#50D4CE"/>
+</svg>
