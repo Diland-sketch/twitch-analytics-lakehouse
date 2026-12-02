@@ -1,59 +1,110 @@
 # Twitch Analytics Lakehouse
 
-Proyecto académico de Ingeniería de Sistemas: arquitectura **Medallion Bronze/Silver/Gold en Databricks**, analítica avanzada I3, reproducción de eventos históricos con **Kafka + Spark Structured Streaming + SQLite** y aplicación **React + FastAPI**.
+**Historical Lakehouse engineering with a separate Kafka replay and stream-processing laboratory.** This academic team project uses Spark, PySpark, Databricks, Delta Lake, Kafka, and local monitoring components.
 
-**Rama de trabajo:** `desarollo` (nombre literal). Este repositorio **no recibe actividad actual de la API Twitch**: demuestra procesamiento incremental de datos históricos.
+![Twitch Analytics Lakehouse portfolio cover](assets/portfolio/cover.svg)
 
-## Guía oficial para ejecutar, verificar y defender el sistema
+[Download the 2× high-resolution LinkedIn cover](assets/portfolio/cover-linkedin-2x.png)
 
-**[ENTREGA FINAL — documentación integral y reproducible](docs/entrega_final/README.md)**.
+## Verified project results
 
-Incluye ocho documentos, siete consultas SQL auditables, script PowerShell con UUID/CSV hash/evidencias, diagramas, criterios de aceptación, manual de instalación/uso y guion de demostración.
+| Component and run | Recorded result | Evidence boundary |
+|---|---:|---|
+| Historical batch Lakehouse | 3,051,733 interactions; 162,625 streamers; 95,887,110 estimated minutes | Team-reported Databricks run for a specific historical source. The estimated duration is not watch time. |
+| Batch data quality | 0 rejected and 0 duplicate business keys under the applied rules | Historical run; not a new execution of this release branch. |
+| Local Kafka/Spark monitor | 100-event replay passed producer, Spark, SQLite and UI reconciliation in the I4 report | Local historical replay, separate from Delta batch. |
+| Integrated CI | 48 tests passed; one Docker-dependent I4 test was skipped | GitHub Actions run for the dated `desarollo` revision; not a fresh run here. |
+| Databricks Kafka pilot | Separate experimental report: 1,000 rows with persisted Bronze/Silver/Gold reconciliation checks | See the [pilot branch report](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/codex/kafka-databricks-bronze-pilot/docs/evidence/kafka_b7_r001_remote.json). Offset audit is marked **not verifiable**. |
 
-### Dos rutas, dos poblaciones
+These are distinct runs and populations. They are not combined as one end-to-end execution. The approximately 124M-row archive has not been reported as processed.
 
-| Ruta | Tecnologías | Resultado | Frecuencia |
-| --- | --- | --- | --- |
-| **Histórica/batch** | Databricks Free Edition, PySpark, Delta Lake I1/I3 | Gold/quality, dashboard Databricks, JSON agregado consumido por React | Carga y exportación explícitas, **no** sincronización en vivo |
-| **Laboratorio/replay** | Docker, Kafka 3.9.1, Spark 3.5.8, SQLite WAL, FastAPI/React | Eventos únicos, válidos, inválidos, lotes, streamers por `run_id` | Procesamiento progresivo al publicar CSV histórico |
+## Problem and solution
 
-La aplicación React (localhost:5173) tiene **dos secciones principales**: Análisis de audiencia y Laboratorio de datos (resumen, audiencia de replay, procesamiento y guía). Streamlit local disponible en localhost:8501.
+The case study explores how to model historical interaction data for analytics while preserving lineage, data-quality decisions, and clear boundaries between batch and streaming systems. A Spark/Delta Medallion path supports batch analysis. Separate local replay components use Kafka and Spark Structured Streaming, with SQLite-backed monitoring and a FastAPI/React interface. A Databricks Kafka-to-Delta pilot is kept as a bounded experiment with its own evidence.
 
-### Arranque rápido desde Windows
+## Architecture
 
-```powershell
-git clone --branch desarollo https://github.com/Diland-sketch/twitch-analytics-lakehouse.git
-cd twitch-analytics-lakehouse
-$env:TWITCH_CSV = "$env:USERPROFILE\Downloads\100k_a.csv"
-docker compose -f live_monitor/compose.yaml up -d --build kafka spark dashboard
-# Archivo JSON Gold I3 obtenido previamente mediante notebook 10:
-New-Item -ItemType Directory -Force audience_experience/data | Out-Null
-Copy-Item "$env:USERPROFILE\Downloads\historical_r01.json" "audience_experience/data/historical_snapshot.json"
-docker compose -f audience_experience/compose.yaml up -d --build
+The [architecture guide](docs/architecture/overview.md) documents module and evidence boundaries.
+
+### Validated historically: batch Lakehouse
+
+```mermaid
+flowchart TD
+  A["Historical Twitch CSV"] --> B["Spark / PySpark batch"]
+  B --> C["Delta Bronze"]
+  C --> D["Silver: classify and validate"]
+  D --> E["Silver rejects"]
+  D --> F["Gold streamer metrics"]
+  F --> G["Databricks SQL / explicit export"]
 ```
 
-Para probar con evidencia:
+### Local replay: Kafka and Spark Structured Streaming
 
-```powershell
-.\docs\entrega_final\scripts\validar_demo.ps1 -Count 100 -Rate 5 -RestartSpark -Reenviar
+```mermaid
+flowchart TD
+  A["Historical CSV replay"] --> B["Python producer"]
+  B --> C["Kafka topic"]
+  C --> D["Spark Structured Streaming"]
+  D --> E["SQLite WAL sink"]
+  E --> F["Streamlit monitor"]
+  E --> G["FastAPI snapshot API"]
+  G --> H["React interface"]
 ```
 
-Este script **publica 100 filas reales del CSV local** con run nuevo, no utiliza fixtures, deja pruebas en `work/entrega_final/` y no borra volúmenes ni checkpoints. Requiere Docker y API funcionando. **No ejecutarlo automáticamente en cada build**. Para ejecución con 1.000 filas `-Count 1000 -Rate 20`.
+### Experimental: Kafka-to-Databricks pilot
 
-### Indicadores y límites
+The pilot lives on a separate branch and is not part of this release baseline.
 
-El equipo documentó para `100k_a.csv`: 3.051.733 conexiones observadas al chat (Bronze/Silver), 162.625 streamers, 95.887.110 minutos estimados y cero rechazos bajo las reglas implementadas. El usuario confirmó localmente 1.000 eventos únicos, 1.000 válidos y 1.000 conservados tras reiniciar Spark. Son evidencias de contextos distintos; las sentencias de `docs/entrega_final/sql/` sirven para **corroborar en el workspace real**, no sustituyen las ejecuciones.
+```mermaid
+flowchart TD
+  A["Bounded historical block"] --> B["Kafka producer and topic"]
+  B --> C["Databricks Spark / Lakeflow evaluation"]
+  C --> D["Isolated experimental Delta tables"]
+  D --> E["Persisted reconciliation report"]
+```
 
-Nunca describir estas filas como espectadores activos, mensajes, retención intersesión, datos actuales de Twitch o prueba de 124 millones procesados.
+The pilot report records 1,000 data rows and 14 reconciliation controls, while its transport offset audit remains **not verifiable**. It does not prove production delivery guarantees, a full Kafka replay, or processing of the complete archive.
 
-## Historial técnico del proyecto
+## Technologies and engineering capabilities
 
-Los avances y decisiones originales se conservan en:
-- [I1 arquitectura](docs/arquitectura.md), [pipeline Databricks](docs/ejecucion_i1.md), [calidad](docs/calidad.md), [validación](docs/validacion.md).
-- [I3 requerimientos](docs/i3_requerimientos.md), [Gold ampliado](docs/i3_modelo_gold.md), [operación](docs/i3_puesta_en_marcha_desarollo.md).
-- [I4 monitor](live_monitor/README.md), [I4 validación](live_monitor/VALIDATION.md).
-- [I5 experiencia](audience_experience/README.md), [I5 validación](audience_experience/docs/VALIDATION.md), [Gold→React](docs/integracion_gold_react.md).
+| Capability | Technologies and implementation |
+|---|---|
+| Historical analytics | Apache Spark, PySpark, Databricks, Delta Lake |
+| Batch transformations | Bronze/Silver/Gold, explicit typing, classification, quality checks, aggregation |
+| Event replay | Apache Kafka, Python producer/consumer, explicit historical replay |
+| Stream processing | Spark Structured Streaming, checkpoints, run IDs, event identity |
+| Local monitoring | SQLite WAL, Streamlit, FastAPI, React, TypeScript, WebSocket |
+| Experimental integration | Databricks Kafka reader/Lakeflow evaluation, isolated targets and reconciliation evidence |
 
-Los documentos históricos registran el estado de sus incrementos **en su fecha**. Para el estado actual de la rama integrada, prevalece el dossier `docs/entrega_final`, sin borrar el historial previo.
+## Engineering decisions
 
-No subir CSV ni JSON real, SQLite, checkpoints, credenciales o logs originales a Git. No utilizar `docker compose down -v`, no sobrescribir Delta ni modificar/borrar checkpoints para repetir una prueba.
+- Keep batch Delta analytics separate from the local SQLite replay monitor because they have different data paths, storage, and run evidence.
+- Preserve event, source, transport, and business identities as separate concepts; a producer acknowledgement does not prove Delta persistence.
+- Use run IDs and checkpoints to make local replay and duplicate handling inspectable.
+- Keep the Databricks pilot on its own experimental branch until transport lineage and release criteria are verified.
+- Treat `estimated_minutes` as an interval-derived metric, not actual watch time.
+
+See [ADR 0001: batch and streaming boundaries](docs/architecture/adr/0001-batch-streaming-boundaries.md).
+
+## Reproduce and validate
+
+The release baseline is `release/portfolio-v1`, based on the reviewed `codex/release-candidate-sustentacion-20261122` commit. Start with the [submission and reproducibility dossier](docs/entrega_final/README.md), [installation guide](docs/entrega_final/07_manual_instalacion.md), and component-specific guides for [Kafka](kafka/README.md), the [local monitor](live_monitor/README.md), and the [React experience](audience_experience/README.md).
+
+The team’s dated integration report records 48 passing tests and one omitted Docker-dependent test. The release candidate also records a controlled local replay, read-only API/UI checks, and separate manual Databricks acceptance steps. Those are historical branch reports; they have not been rerun for this documentation release.
+
+For the branch inventory, safety review, and proposed PR order, see the [release branch audit](docs/release/branch-audit.md). For the experimental cloud pilot, see the [pilot guide](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/codex/kafka-databricks-bronze-pilot/docs/kafka_medallion_pilot.md) and [versioned report](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/codex/kafka-databricks-bronze-pilot/docs/evidence/kafka_b7_r001_remote.json). These reports depend on the team’s Databricks workspace and authorization; they are not reproducible from this branch alone.
+
+## Limitations and roadmap
+
+- No live Twitch API ingestion or current viewer measurement is implemented.
+- The full approximately 124M interaction archive is not reported as processed.
+- The local Kafka/Spark monitor persists to SQLite and is a replay demonstration, not the Databricks Delta path.
+- The bounded Databricks pilot does not verify transport offsets/partitions and is not a production integration.
+- The final candidate report records that a legitimate local Gold export was unavailable for one release check and that combined Databricks dashboard acceptance remained manual.
+- Dataset redistribution and reuse must follow the source archive’s applicable terms; raw data and local state are not included.
+
+## Team and attribution
+
+Academic project developed by the team across milestone branches. This release documentation preserves the work from Diland López, Anghela Gómez, Iván Güette, and other team contributions recorded in the repository. The public default branch `main` remains an initial snapshot; this release line is based on the consolidated candidate, while the Databricks pilot remains a separately reviewed experiment.
+
+See [PORTFOLIO.md](PORTFOLIO.md) for LinkedIn-ready descriptions, results, contribution boundaries, and interview prompts.
