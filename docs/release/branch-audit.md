@@ -53,7 +53,7 @@ Existing PRs remain open and target different milestone branches: #1 I2→I1, #2
 2. Resolve the existing candidate PR #6 into `desarollo` first, including its explicit manual Gold/Databricks acceptance checklist. This release branch is based on that exact candidate commit.
 3. After #6 and component PR states are resolved, open one consolidated code PR from the agreed `desarollo` release tip to `main`. Keep data-intensive experiments out of that PR.
 4. Review the 1,000-row pilot PR #7 on its current experimental base, inspect workspace isolation and offsets, and merge only into `experimental/full-dataset-124m` if accepted. Reconcile any shared `desarollo` commits before considering an optional follow-up from the pilot into a later release.
-5. Keep the 50M scale PR #8 separate and closed to v1 until source rights, cost, compute scope, and proof-of-processing are accepted.
+5. Keep the 50M scale PR #8 separate and exclude it from v1 until source rights, cost, compute scope, and proof-of-processing are accepted.
 6. Publish the portfolio documentation only after the implementation base and its evidence are reconciled. This branch is a prepared release workspace, not a merge authorization.
 
 No PR is opened from this branch yet: the existing #6 already proposes the same candidate code line into `desarollo`, and an additional PR would duplicate that integration step.
