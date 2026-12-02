@@ -92,7 +92,7 @@ This `docs/portfolio-professionalization` branch is based on the experimental `c
 
 The team’s dated integration report records 48 passing tests and one omitted Docker-dependent test. The release candidate also records a controlled local replay, read-only API/UI checks, and separate manual Databricks acceptance steps. Those are historical branch reports; they have not been rerun for this documentation release.
 
-For the branch inventory, safety review, and proposed PR order, see the [release branch audit](docs/release/branch-audit.md). For the experimental cloud pilot, see the [pilot guide](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/codex/kafka-databricks-bronze-pilot/docs/kafka_medallion_pilot.md) and [versioned report](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/codex/kafka-databricks-bronze-pilot/docs/evidence/kafka_b7_r001_remote.json). These reports depend on the team’s Databricks workspace and authorization; they are not reproducible from this branch alone.
+For the branch inventory, safety review, and proposed PR order, see the [release branch audit](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/release/portfolio-v1/docs/release/branch-audit.md). For the experimental cloud pilot, see the [pilot guide](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/codex/kafka-databricks-bronze-pilot/docs/kafka_medallion_pilot.md) and [versioned report](https://github.com/Diland-sketch/twitch-analytics-lakehouse/blob/codex/kafka-databricks-bronze-pilot/docs/evidence/kafka_b7_r001_remote.json). These reports depend on the team’s Databricks workspace and authorization; they are not reproducible from this branch alone.
 
 ## Limitations and roadmap
 
@@ -105,6 +105,6 @@ For the branch inventory, safety review, and proposed PR order, see the [release
 
 ## Team and attribution
 
-Academic project developed by the team across milestone branches. This release documentation preserves the work from Diland López, Anghela Gómez, Iván Güette, and other team contributions recorded in the repository. The public default branch `main` remains an initial snapshot; this release line is based on the consolidated candidate, while the Databricks pilot remains a separately reviewed experiment.
+Academic project developed by the team across milestone branches. This portfolio documentation preserves the work from Diland López, Anghela Gómez, Iván Güette, and other team contributions recorded in the repository. The public default branch `main` remains an initial snapshot; this release line is based on the consolidated candidate, while the Databricks pilot remains a separately reviewed experiment.
 
 See [PORTFOLIO.md](PORTFOLIO.md) for LinkedIn-ready descriptions, results, contribution boundaries, and interview prompts.
