@@ -95,7 +95,7 @@ Validation is recorded by branch and component, rather than collapsed into one c
 - The Kafka Databricks pilot records 27 local contract checks and 4 Spark fixture checks as PASS. Its real local Kafka smoke failed before publishing because the existing broker was unhealthy; the report says it was not restarted or modified.
 - A separate remote Databricks report records a 1,000-row experimental pipeline with 14 persisted checks as PASS. Its offset audit is explicitly `NO VERIFICABLE`.
 
-This documentation update did not rerun tests, launch containers, publish Kafka messages, access Databricks, or regenerate results. See [integrated validation](docs/validacion_integrada.md) and [pilot evidence](docs/evidence/).
+This documentation update did not rerun tests, launch containers, publish Kafka messages, access Databricks, or regenerate results. See [integrated validation](docs/validacion_integrada.md) and [local pilot evidence](docs/evidence/kafka_pilot_local_validation.json) and [remote pilot evidence](docs/evidence/kafka_b7_r001_remote.json).
 
 ## Limitations
 
